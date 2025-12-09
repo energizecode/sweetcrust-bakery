@@ -1,0 +1,593 @@
+/* =================== GOOGLE FONTS =================== */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Merriweather:wght@400;700&display=swap');
+
+/* =================== COLOR PALETTE =================== */
+:root {
+  --brown: #6b4f3a;
+  --cream: #f7f3ee;
+  --accent: #b0855b;
+  --dark-brown: #4b3832;
+  --soft-pink: #f7cac9;
+  --white: #fff;
+}
+
+/* =================== GLOBAL STYLES =================== */
+body {
+  font-family: 'Merriweather', serif;
+  background: var(--cream);
+  color: var(--brown);
+  margin: 0;
+  padding: 0;
+  /* reserve space for fixed navbar to avoid content jumping underneath */
+  padding-top: 80px;
+}
+
+/* =================== PREMIUM HEADER / NAVBAR STYLES =================== */
+.navbar {
+  background: #f7f3ee !important; /* Cream background */
+  box-shadow: 0 2px 8px rgba(107,79,58,0.07);
+  border-bottom: 2px solid #b0855b;
+  /* fixed ensures the nav stays visible across scrolling contexts */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  font-family: 'Quicksand', sans-serif;
+  color: #6b4f3a !important;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.3s, text-shadow 0.3s, margin 0.2s ease, transform 0.2s ease;
+}
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: #b0855b !important;
+  text-shadow: 0 1px 3px #6b4f3a;
+}
+.navbar-brand img {
+  height: 40px;
+  width: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(107,79,58,0.10);
+  margin-right: 6px; /* controlled in CSS instead of inline */
+}
+.navbar-nav {
+  align-items: center;
+  gap: 6px;
+}
+.nav-link {
+  display: inline-block;
+  padding: 10px 26px;
+  border-radius: 24px;
+  font-size: 1.08rem;
+  font-family: 'Quicksand', sans-serif;
+  color: #6b4f3a !important;
+  text-decoration: none;
+  font-weight: 500;
+  background: transparent;
+  transition: color 0.3s, background 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+.nav-link:hover,
+.nav-link:focus {
+  color: #fff !important;
+  background: #b0855b;
+  box-shadow: 0 2px 8px rgba(107,79,58,0.10);
+}
+.nav-link:active {
+  color: #fff !important;
+  background: #a9744a;
+}
+.nav-link.active {
+  color: #fff !important;
+  background: #6b4f3a;
+  font-weight: 700;
+}
+
+/* Mobile line effect for nav links */
+@media (max-width: 900px) {
+  .navbar-nav {
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+  .nav-link {
+    width: 100%;
+    border-left: 4px solid transparent;
+    padding-left: 18px;
+    transition: border-color 0.3s;
+  }
+  .nav-link.active {
+    border-left: 4px solid #b0855b;
+  }
+  .nav-link:hover,
+  .nav-link:focus {
+    border-left: 4px solid #6b4f3a;
+  }
+}
+
+/* =================== HERO SECTION =================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  background: none;
+   min-height: 90vh;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('../img/hero-bakery.png') center/cover no-repeat;
+  opacity: 0.8; /* semi-transparent image */
+  z-index: 1;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(107, 79, 58, 0.35); /* faint brown overlay for text readability */
+  z-index: 2;
+}
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+.hero h1 {
+  font-size: 3rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+.hero p {
+  font-size: 1.25rem;
+  font-family: 'Merriweather', serif;
+  margin-bottom: 32px;
+}
+.hero .btn {
+  background: var(--accent);
+  color: var(--white);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(107,79,58,0.10);
+  transition: background 0.3s;
+}
+.hero .btn:hover {
+  background: var(--brown);
+}
+
+/* =================== SECTION STYLES =================== */
+section {
+  padding: 80px 0;
+  background: var(--cream);
+}
+h2 {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--dark-brown);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+/* =================== MENU CARDS =================== */
+.card {
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(107,79,58,0.08);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: none;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(107,79,58,0.13);
+}
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+.card-body h5 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.card-text {
+  color: var(--brown);
+  font-size: 1.08rem;
+}
+.btn-outline-warning {
+  border-radius: 50px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-outline-warning:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* =================== ABOUT SECTION =================== */
+#about img {
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(107,79,58,0.10);
+}
+
+/* =================== LOCATION & HOURS =================== */
+#location iframe {
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(107,79,58,0.10);
+}
+#location ul li {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  font-family: 'Merriweather', serif;
+}
+
+/* =================== CONTACT SECTION =================== */
+#contact {
+  position: relative;
+  background: none;
+  
+  
+}
+#contact::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('../img/confessionaries.png') center/cover no-repeat;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+
+#contact > .container {
+  position: relative;
+  z-index: 3;
+}
+#contact form .form-control {
+  border-radius: 10px;
+  padding: 10px 15px;
+  border: 1.5px solid var(--accent);
+  font-family: 'Merriweather', serif;
+  font-size: 1.05rem;
+}
+#contact button {
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: background 0.3s;
+}
+#contact button:hover {
+  background: var(--brown);
+}
+
+/* =================== FOOTER =================== */
+.footer-main {
+  background: var(--dark-brown);
+  color: var(--white);
+  font-family: 'Merriweather', serif;
+  font-size: 1rem;
+  padding-top: 56px;
+  padding-bottom: 0;
+}
+.footer-main h6 {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.08rem;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-main .footer-mission {
+  color: var(--soft-pink);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.98rem;
+}
+.footer-main .footer-social .footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brown);
+  color: var(--white);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.3rem;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(107,79,58,0.10);
+  text-decoration: none;
+}
+.footer-main .footer-social .footer-icon:hover {
+  background: var(--accent);
+  color: var(--cream);
+  transform: scale(1.13);
+}
+.footer-main .footer-links li {
+  margin-bottom: 7px;
+}
+.footer-main .footer-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.98rem;
+  transition: color 0.3s;
+}
+.footer-main .footer-links a:hover {
+  color: var(--accent);
+}
+.footer-main .btn-accent {
+  background: var(--accent);
+  color: var(--white);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 0 50px 50px 0;
+  padding: 7px 18px;
+  font-size: 0.98rem;
+  transition: background 0.3s;
+}
+.footer-main .btn-accent:hover {
+  background: var(--brown);
+}
+.footer-main .btn-outline-light {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+.footer-main .btn-outline-light:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+.footer-main .footer-legal-links a {
+  color: var(--soft-pink);
+  text-decoration: none;
+  margin-right: 10px;
+  transition: color 0.3s, opacity 0.3s;
+}
+.footer-main .footer-legal-links a:hover {
+  color: var(--accent);
+  opacity: 0.8;
+}
+.footer-main hr {
+  border-top: 1.5px solid var(--accent);
+  opacity: 0.3;
+  margin-top: 40px;
+  margin-bottom: 18px;
+}
+.footer-main .small {
+  font-size: 0.97rem;
+}
+@media (max-width: 900px) {
+  .footer-main .row > div {
+    text-align: center !important;
+    margin-bottom: 24px;
+  }
+  .footer-main .footer-social {
+    justify-content: center !important;
+  }
+}
+
+/* =================== BADGES & HIGHLIGHTS =================== */
+
+/* Nav cart badge animation */
+.nav-badge-bump {
+  animation: bump 0.35s ease-out;
+}
+@keyframes bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Mini cart thumbnail */
+.mini-cart-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Flying thumbnail used during add-to-cart animation */
+.fly-img {
+  position: fixed;
+  z-index: 2050;
+  pointer-events: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 700ms cubic-bezier(.2,.8,.2,1), opacity 700ms ease-in-out;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+/* =================== RESPONSIVENESS =================== */
+@media (max-width: 900px) {
+  .site-navbar-container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  /* removed unused .site-navbar-links selectors */
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .site-navbar-container {
+    padding: 10px;
+  }
+  /* removed unused .site-navbar-brand selectors */
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  section {
+    padding: 40px 0;
+  }
+  /* slightly reduce reserved space on small screens */
+  body {
+    padding-top: 56px;
+  }
+  /* On small screens: place hamburger on the left, center brand, keep cart on right */
+  .navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .navbar .navbar-toggler {
+    order: -1; /* ensure toggler appears before brand */
+    margin-right: 8px;
+  }
+  /* Use relative centering via margin auto to avoid overlapping the expanded collapse */
+  .navbar .navbar-brand {
+    position: relative;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+  }
+  /* ensure cart icon sits at the far right */
+  .navbar > .d-flex {
+    margin-left: auto;
+  }
+}
+
+/* Extend hamburger-left + centered brand behavior to tablet sizes (<= 992px) */
+@media (max-width: 992px) {
+  .navbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .navbar .navbar-toggler {
+    order: -1; /* keep toggler on the left */
+    margin-right: 8px;
+  }
+  /* center the brand on tablet widths as well */
+  .navbar .navbar-brand {
+    position: relative;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+    font-size: 1.4rem; /* slightly smaller on tablet */
+  }
+  /* make nav links a bit smaller on tablet for spacing */
+  .nav-link {
+    font-size: 1rem;
+    padding: 8px 18px;
+  }
+  /* ensure cart icon stays right aligned */
+  .navbar > .d-flex {
+    margin-left: auto;
+  }
+}
+
+/* When the collapse is shown, make sure the menu flows below the brand to avoid overlap */
+.navbar .navbar-collapse.show {
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* Tighter badge position so it sits closer to the cart icon */
+#navCartCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 0.65rem;
+  line-height: 1;
+  box-sizing: border-box;
+  transform: translate(-30%, -30%) !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+
+/* Reduce navbar font sizes progressively on small screens */
+@media (max-width: 768px) {
+  .nav-link { font-size: 0.95rem; padding: 8px 14px; }
+  .navbar .navbar-brand { font-size: 1.2rem; }
+}
+
+@media (max-width: 420px) {
+  .nav-link { font-size: 0.9rem; padding: 6px 10px; }
+  .navbar .navbar-brand img { height: 34px; }
+}
+
+@media (max-width: 360px) {
+  .navbar .navbar-brand img { height: 30px; }
+  .navbar .navbar-brand { font-size: 1.05rem; }
+}
+
+/* WhatsApp floating action button */
+.whatsapp-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366; /* WhatsApp green */
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(37,211,102,0.18);
+  z-index: 2050;
+  text-decoration: none;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), opacity 180ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.whatsapp-fab.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.whatsapp-fab.absolute {
+  /* when switching to absolute, we'll slide it up slightly */
+  transition: top 260ms cubic-bezier(.2,.8,.2,1), transform 220ms cubic-bezier(.2,.8,.2,1), opacity 180ms ease;
+  transform: translateY(-6px) scale(0.98);
+}
+.whatsapp-fab .bi-whatsapp {
+  font-size: 1.25rem;
+}
+.whatsapp-fab-tooltip {
+  font-size: 0.95rem;
+}
