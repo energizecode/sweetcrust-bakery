@@ -14,7 +14,12 @@ document.querySelectorAll('.nav-link').forEach(link => {
     const href = this.getAttribute('href') || '';
 
     // If the link is an on-page hash (href="#...") -> smooth scroll
+    // ignore empty hashes like '#' which are not valid selectors
     if (href.startsWith('#')) {
+      if (href.length === 1) {
+        // allow other click handlers (e.g., cart button with href="#") to run
+        return;
+      }
       e.preventDefault();
       const target = document.querySelector(href);
       if (target) {
@@ -28,7 +33,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
       const linkUrl = new URL(this.href, window.location.href);
         const currentPath = window.location.pathname.replace(/\\\\/g, '/').split('/').pop();
         const linkPath = linkUrl.pathname.replace(/\\\\/g, '/').split('/').pop();
-      if (linkUrl.hash && (linkPath === currentPath || (linkPath === '' && currentPath === 'index.html'))) {
+      if (linkUrl.hash && linkUrl.hash !== '#' && (linkPath === currentPath || (linkPath === '' && currentPath === 'index.html'))) {
         // same page target, prevent navigation and smooth scroll
         e.preventDefault();
         const target = document.querySelector(linkUrl.hash);
@@ -474,16 +479,20 @@ document.addEventListener('DOMContentLoaded', function () {
           alert('Cart is empty.');
           return;
         }
-        // Demo: compute total in cents (treating $ as unit, convert to cents)
+        // Demo: compute total in kobo (treating $ as unit, convert to kobo)
         const totalUSD = cart.reduce((s, i) => s + i.price * i.qty, 0);
         const amountKobo = Math.round(totalUSD * 100); // Paystack expects kobo when currency NGN; this is demo
+        if (amountKobo <= 0) {
+          alert('Cart total must be greater than 0 before checkout.');
+          return;
+        }
 
         // Use Paystack inline (demo key) - replace with your public key when ready
         const handler = window.PaystackPop ? window.PaystackPop.setup({
           key: 'pk_test_97b60a33863f228dd78a0eb9be713137fc22d6d7', // DEMO KEY: replace with live key
           email: email,
           amount: amountKobo,
-          currency: 'NGN', // demo
+          currency: 'NGN', // demo uses NGN
           metadata: {
             custom_fields: [
               { display_name: "Delivery Location", variable_name: "delivery_location", value: delivery }
